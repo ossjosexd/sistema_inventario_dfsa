@@ -1,0 +1,45 @@
+/* Estilos adicionales para efecto hover --> */
+    .transition-hover {
+        transition: all 0.25s ease-in-out;
+        cursor: pointer;
+    }
+    .transition-hover:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 24px rgba(0,0,0,0.08) !important;
+    }
+    .transition-hover:active {
+        transform: scale(0.98);
+    }
+    .btn-outline-premium {
+        background: transparent;
+        border: 1.5px solid #1a4a3a;
+        color: #1a4a3a;
+        transition: all 0.2s;
+    }
+    .btn-outline-premium:hover {
+        background: #1a4a3a;
+        color: white;
+        border-color: #1a4a3a;
+    }
+    .badge.bg-opacity-10 {
+        background-color: rgba(26, 74, 58, 0.08) !important;
+    }
+    .rounded-circle.bg-opacity-10 {
+        background-color: rgba(26, 74, 58, 0.08) !important;
+    }
+    /* Colores específicos para cada badge */
+    .bg-success.bg-opacity-10 {
+        background-color: rgba(25, 135, 84, 0.1) !important;
+    }
+    .bg-primary.bg-opacity-10 {
+        background-color: rgba(13, 110, 253, 0.1) !important;
+    }
+    .bg-info.bg-opacity-10 {
+        background-color: rgba(13, 202, 240, 0.1) !important;
+    }
+    .bg-danger.bg-opacity-10 {
+        background-color: rgba(220, 53, 69, 0.1) !important;
+    }
+    .bg-warning.bg-opacity-10 {
+        background-color: rgba(255, 193, 7, 0.1) !important;
+    }

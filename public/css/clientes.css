@@ -1,0 +1,134 @@
+/* ESTILOS COMPACTOS PARA LA TABLA */
+.table-compact thead th {
+    font-size: 0.7rem;
+    padding: 8px 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background: #f8fafc;
+    color: #475569;
+}
+.table-compact tbody td {
+    font-size: 0.78rem;
+    padding: 6px 10px;
+    vertical-align: middle;
+    border-bottom: 1px solid #f1f5f9;
+}
+.table-compact tbody td .btn-sm {
+    padding: 2px 8px;
+    font-size: 0.75rem;
+}
+.table-compact .text-truncate {
+    max-width: 180px;
+    display: inline-block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* MODAL PERSONALIZADO (Generalizado para todos los módulos) */
+.modal-content {
+    border-radius: 20px;
+    border: none;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.2);
+}
+.modal-header {
+    background: #1a4a3a;
+    color: white;
+    border-radius: 20px 20px 0 0;
+    padding: 20px 24px;
+}
+.modal-header .btn-close {
+    filter: brightness(0) invert(1);
+}
+.modal-body {
+    padding: 24px;
+}
+.info-row {
+    display: flex;
+    padding: 10px 0;
+    border-bottom: 1px solid #f1f5f9;
+}
+.info-row:last-child {
+    border-bottom: none;
+}
+.info-label {
+    font-weight: 600;
+    color: #475569;
+    width: 120px;
+    flex-shrink: 0;
+    font-size: 0.85rem;
+}
+.info-value {
+    color: #1e293b;
+    font-size: 0.9rem;
+    word-break: break-word;
+}
+.info-value strong {
+    color: #1a4a3a;
+}
+
+/* SWEETALERT2 CUSTOM (Tu original) */
+.custom-swal-popup { border-radius: 20px !important; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3) !important; font-family: 'Inter', system-ui, -apple-system, sans-serif !important; }
+.custom-swal-title { font-size: 1.5rem !important; font-weight: 700 !important; color: #1a202c !important; }
+.custom-swal-html { font-size: 1rem !important; color: #4a5568 !important; line-height: 1.6 !important; }
+.custom-swal-html strong { color: #1a202c !important; font-weight: 600 !important; }
+.custom-swal-confirm-btn { background: #dc2626 !important; border-radius: 30px !important; padding: 10px 30px !important; font-weight: 600 !important; font-size: 0.95rem !important; transition: all 0.2s !important; border: none !important; }
+.custom-swal-confirm-btn:hover { background: #b91c1c !important; transform: scale(1.05) !important; }
+.custom-swal-confirm-btn-success { background: #28a745 !important; border-radius: 30px !important; padding: 10px 30px !important; font-weight: 600 !important; font-size: 0.95rem !important; transition: all 0.2s !important; border: none !important; }
+.custom-swal-confirm-btn-success:hover { background: #1e7e34 !important; transform: scale(1.05) !important; }
+.custom-swal-cancel-btn { background: #e2e8f0 !important; color: #1a202c !important; border-radius: 30px !important; padding: 10px 30px !important; font-weight: 600 !important; font-size: 0.95rem !important; transition: all 0.2s !important; border: none !important; }
+.custom-swal-cancel-btn:hover { background: #cbd5e1 !important; transform: scale(1.05) !important; }
+
+/* =======================================================
+   CLASES EXTRA (INVENTARIO, PEDIDOS, ESTADOS VACÍOS)
+   ======================================================= */
+.badge-estado { padding: 4px 10px; border-radius: 30px; font-weight: 500; font-size: 0.7rem; letter-spacing: 0.3px; display: inline-block; line-height: 1.4; }
+.badge-estado.disponible { background: #dcfce7; color: #15803d; }
+.badge-estado.bajo-stock { background: #fef3c7; color: #b45309; }
+.badge-estado.agotado { background: #fee2e2; color: #b91c1c; }
+
+.dimensiones { font-weight: 500; color: #0f172a; }
+.dimensiones small { font-weight: 400; color: #94a3b8; font-size: 0.7rem; display: block; margin-top: 2px; }
+
+.stock-valor { font-weight: 600; color: #0f172a; }
+.stock-valor.agotado { color: #94a3b8; }
+
+.btn-filtro { border-radius: 30px; padding: 4px 16px; font-size: 0.75rem; font-weight: 500; transition: all 0.2s; border: 1px solid #d1d5db; background: transparent; color: #4b5563; text-decoration: none; }
+.btn-filtro:hover { border-color: #1a4a3a; color: #1a4a3a; }
+.btn-filtro.active { background: #1a4a3a; color: white; border-color: #1a4a3a; }
+
+.empty-state { text-align: center; padding: 50px 20px; }
+.empty-state i { font-size: 3rem; color: #cbd5e1; margin-bottom: 15px; }
+.empty-state h5 { color: #64748b; font-weight: 500; margin-bottom: 8px; }
+.empty-state p { color: #94a3b8; font-size: 0.85rem; }
+
+/* 1. Forzar el fondo blanco en el encabezado para quitar el bloque gris */
+.card-premium .card-header {
+    background-color: white !important;
+    border-bottom: 1px solid #f0f2f5 !important;
+}
+
+/* 2. Ocultar el texto feo de "Mostrar 10 registros" de DataTables */
+.dataTables_length {
+    display: none !important;
+}
+
+/* 3. Ocultar las flechas de ordenamiento en los títulos de las columnas */
+table.dataTable thead .sorting,
+table.dataTable thead .sorting_asc,
+table.dataTable thead .sorting_desc {
+    background-image: none !important;
+    cursor: default !important;
+}
+
+/* 4. ARREGLAR EL BOTÓN GIGANTE DEFORME DEL EMPTY STATE */
+.empty-state .btn-premium {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: auto !important;
+    margin: 0 auto;
+}
+.empty-state .btn-premium i {
+    font-size: 1rem !important; /* Evita que el ícono "+" se ponga gigante */
+}

@@ -1,0 +1,265 @@
+    .table-compact thead th {
+        font-size: 0.7rem;
+        padding: 8px 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        background: #f8fafc;
+        color: #475569;
+    }
+    .table-compact tbody td {
+        font-size: 0.78rem;
+        padding: 6px 10px;
+        vertical-align: middle;
+        border-bottom: 1px solid #f1f5f9;
+    }
+    .table-compact tbody td .btn-sm {
+        padding: 2px 8px;
+        font-size: 0.75rem;
+    }
+    .btn-outline-premium {
+        background: transparent;
+        border: 1px solid #e2e8f0;
+        color: #64748b;
+        border-radius: 30px;
+        padding: 6px 12px;
+        font-size: 0.75rem;
+        transition: all 0.2s;
+        text-decoration: none;
+    }
+    .btn-outline-premium:hover {
+        border-color: #1a4a3a;
+        color: #1a4a3a;
+        background: rgba(26, 74, 58, 0.05);
+    }
+    .btn-premium {
+        background: #1a4a3a;
+        color: white;
+        border: none;
+        border-radius: 30px;
+        padding: 10px 24px;
+        font-weight: 500;
+        font-size: 0.9rem;
+        transition: all 0.2s;
+        text-decoration: none;
+    }
+    .btn-premium:hover {
+        background: #0d2b21;
+        transform: translateY(-2px);
+        color: white;
+    }
+    .card-premium {
+        border: none;
+        border-radius: 24px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+        overflow: hidden;
+        background: white;
+    }
+    .card-premium .card-header {
+        background: white;
+        border-bottom: 1px solid #f0f2f5;
+        padding: 12px 24px;
+        font-weight: 600;
+        font-size: 1rem;
+        color: #1a4a3a;
+        flex-wrap: wrap; 
+        gap: 10px;
+    }
+    .empty-state {
+        text-align: center;
+        padding: 50px 20px;
+    }
+    .empty-state i {
+        font-size: 3rem;
+        color: #cbd5e1;
+        margin-bottom: 15px;
+    }
+    .empty-state h5 {
+        color: #64748b;
+        font-weight: 500;
+        margin-bottom: 8px;
+    }
+    .empty-state p {
+        color: #94a3b8;
+        font-size: 0.85rem;
+    }
+    .modal-articulo .modal-content {
+        border-radius: 20px;
+        border: none;
+        box-shadow: 0 25px 60px rgba(0,0,0,0.2);
+    }
+    .modal-articulo .modal-header {
+        background: #1a4a3a;
+        color: white;
+        border-radius: 20px 20px 0 0;
+        padding: 20px 24px;
+    }
+    .modal-articulo .modal-header .btn-close {
+        filter: brightness(0) invert(1);
+    }
+    .modal-articulo .modal-body {
+        padding: 24px;
+    }
+    .modal-articulo .info-row {
+        display: flex;
+        padding: 8px 0;
+        border-bottom: 1px solid #f1f5f9;
+    }
+    .modal-articulo .info-row:last-child {
+        border-bottom: none;
+    }
+    .modal-articulo .info-label {
+        font-weight: 600;
+        color: #475569;
+        width: 140px;
+        flex-shrink: 0;
+        font-size: 0.85rem;
+    }
+    .modal-articulo .info-value {
+        color: #1e293b;
+        font-size: 0.9rem;
+        word-break: break-word;
+    }
+    .custom-swal-popup {
+        border-radius: 20px !important;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3) !important;
+        font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+    }
+    .custom-swal-title {
+        font-size: 1.5rem !important;
+        font-weight: 700 !important;
+        color: #1a202c !important;
+    }
+    .custom-swal-html {
+        font-size: 1rem !important;
+        color: #4a5568 !important;
+        line-height: 1.6 !important;
+    }
+    .custom-swal-html strong {
+        color: #1a202c !important;
+        font-weight: 600 !important;
+    }
+    .custom-swal-confirm-btn {
+        background: #dc2626 !important;
+        border-radius: 30px !important;
+        padding: 10px 30px !important;
+        font-weight: 600 !important;
+        font-size: 0.95rem !important;
+        transition: all 0.2s !important;
+        border: none !important;
+    }
+    .custom-swal-confirm-btn:hover {
+        background: #b91c1c !important;
+        transform: scale(1.05) !important;
+    }
+    .custom-swal-confirm-btn-success {
+        background: #28a745 !important;
+        border-radius: 30px !important;
+        padding: 10px 30px !important;
+        font-weight: 600 !important;
+        font-size: 0.95rem !important;
+        transition: all 0.2s !important;
+        border: none !important;
+    }
+    .custom-swal-confirm-btn-success:hover {
+        background: #1e7e34 !important;
+        transform: scale(1.05) !important;
+    }
+    .custom-swal-cancel-btn {
+        background: #e2e8f0 !important;
+        color: #1a202c !important;
+        border-radius: 30px !important;
+        padding: 10px 30px !important;
+        font-weight: 600 !important;
+        font-size: 0.95rem !important;
+        transition: all 0.2s !important;
+        border: none !important;
+    }
+    .custom-swal-cancel-btn:hover {
+        background: #cbd5e1 !important;
+        transform: scale(1.05) !important;
+    }
+
+    /* ESTILOS PARA EL BUSCADOR EN EL HEADER */
+    .dataTables_filter {
+        margin-bottom: 0 !important;
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+    /* El input de búsqueda */
+    .dataTables_filter input {
+        border-radius: 30px !important;
+        border: 1px solid #e2e8f0 !important;
+        padding: 6px 16px 6px 36px !important; 
+        min-width: 200px !important;
+        background: #fcfcfd !important;
+        outline: none !important;
+        transition: all 0.2s;
+        font-size: 0.85rem !important;
+        height: 38px !important;
+    }
+    /* Efecto foco en el buscador */
+    .dataTables_filter input:focus {
+        border-color: #1a4a3a !important;
+        box-shadow: 0 0 0 0.25rem rgba(26, 74, 58, 0.15) !important;
+    }
+    /* Icono de lupa (FontAwesome) dentro del input */
+    .dataTables_filter::before {
+        content: "\f002";
+        font-family: "Font Awesome 6 Free";
+        font-weight: 900;
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #94a3b8;
+        pointer-events: none; /* Permite hacer clic a través del ícono */
+    }
+    
+    /* Paginación y Length (estándar bonito) */
+    .dataTables_wrapper .dataTables_paginate .paginate_button.current {
+        background: #1a4a3a !important;
+        color: white !important;
+        border: none !important;
+        border-radius: 4px;
+    }
+    .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+        background: #e2e8f0 !important;
+        border-color: #e2e8f0 !important;
+    }
+    .dataTables_wrapper .dataTables_length select {
+        border-radius: 20px !important;
+        border: 1px solid #e2e8f0 !important;
+        padding: 4px 10px !important;
+    }
+
+        /* 1. Forzar el fondo blanco en el encabezado para quitar el bloque gris */
+    .card-premium .card-header {
+        background-color: white !important;
+        border-bottom: 1px solid #f0f2f5 !important;
+    }
+
+    /* 2. Ocultar el texto feo de "Mostrar 10 registros" de DataTables */
+    .dataTables_length {
+        display: none !important;
+    }
+
+    /* 3. Ocultar las flechas de ordenamiento en los títulos de las columnas */
+    table.dataTable thead .sorting,
+    table.dataTable thead .sorting_asc,
+    table.dataTable thead .sorting_desc {
+        background-image: none !important;
+        cursor: default !important;
+    }
+
+    /* 4. ARREGLAR EL BOTÓN GIGANTE DEFORME DEL EMPTY STATE */
+    .empty-state .btn-premium {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        width: auto !important;
+        margin: 0 auto;
+    }
+    .empty-state .btn-premium i {
+        font-size: 1rem !important; /* Evita que el ícono "+" se ponga gigante */
+    }
