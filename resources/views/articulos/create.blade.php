@@ -14,10 +14,9 @@
                 <div class="row">
                     <div class="col-md-6 mb-3">
                         <label for="codigo" class="form-label">Código</label>
-                        <input type="text" class="form-control @error('codigo') is-invalid @enderror" id="codigo" name="codigo" value="{{ old('codigo') }}" required>
-                        @error('codigo')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
+                        <input type="text" class="form-control" id="codigo" name="codigo" value="Se asignará automáticamente" disabled>
+                        <small class="text-muted">El código se generará al guardar (ej. ART-0001).</small>
+                        <input type="hidden" name="codigo" value="">
                     </div>
 
                     <div class="col-md-6 mb-3">

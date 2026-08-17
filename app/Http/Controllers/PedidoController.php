@@ -92,14 +92,17 @@ class PedidoController extends Controller
     }
 
     public function destroy(Pedido $pedido)
-    {    
-        $this->authorize('delete', $pedido);
+    {
+        // Verifica si el pedido está cortado
         if ($pedido->estado === 'cortado') {
             return redirect()->route('pedidos.index')
                 ->with('error_modal', 'No se puede eliminar este pedido porque ya ha sido cortado.');
         }
 
+        // Elimina cortes asociados 
         CorteOptimizado::where('pedido_id', $pedido->id)->delete();
+
+        // Elimina el pedido
         $pedido->delete();
 
         return redirect()->route('pedidos.index')

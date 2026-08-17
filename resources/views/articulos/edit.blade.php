@@ -15,10 +15,8 @@
                 <div class="row">
                     <div class="col-md-6 mb-3">
                         <label for="codigo" class="form-label">Código</label>
-                        <input type="text" class="form-control @error('codigo') is-invalid @enderror" id="codigo" name="codigo" value="{{ old('codigo', $articulo->codigo) }}" required>
-                        @error('codigo')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
+                        <input type="text" class="form-control" id="codigo" name="codigo" value="{{ $articulo->codigo }}" disabled style="background-color: #e9ecef; cursor: not-allowed;">
+                        <small class="text-muted">El código no se puede modificar.</small>
                     </div>
 
                     <div class="col-md-6 mb-3">

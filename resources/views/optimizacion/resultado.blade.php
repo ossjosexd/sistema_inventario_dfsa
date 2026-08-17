@@ -259,7 +259,7 @@
 
                     <!-- Cálculo del remanente -->
                     <div class="card-premium mt-3 card-remanente-pos">
-                        <div class="card-header"><i class="fas fa-calculator me-2"></i>📐 Cálculo del remanente</div>
+                        <div class="card-header"><i class="fas fa-calculator me-2"></i>Cálculo del remanente</div>
                         <div class="card-body">
                             <div class="remanente-texto">
                                 <strong>Rollo disponible:</strong> {{ $rolloSeleccionado->largo_metros }} m × {{ $rolloSeleccionado->ancho_mm }} mm<br>
@@ -269,7 +269,7 @@
                                 <strong>Ancho ocupado:</strong> {{ $columnas }} × {{ $anchoPiezaMM }} mm = <strong>{{ $columnas * $anchoPiezaMM }} mm</strong><br>
                                 <strong>Ancho restante:</strong> {{ $anchoTotalMM }} − {{ $columnas * $anchoPiezaMM }} = <strong>{{ $anchoRestanteMM }} mm</strong><br><br>
 
-                                <strong>Detalle de remanentes por fila:</strong><br>
+                                ➡️ <strong>Detalle de remanentes por fila:</strong><br>
                                 @if(!empty($remanentesPorFila))
                                     {!! $detalleRemanentes !!}
                                     <strong>Área remanente total:</strong> {{ number_format($areaRemanenteTotal, 2) }} m²<br>

@@ -93,7 +93,6 @@ class MovimientoController extends Controller
             'fecha_ingreso' => now(),
         ]);
 
-        // Nota entrada: Ejemplor: "Material: 10.00m × 1200mm (Área: 12.00 m²)"
         $notaBase = $request->notes ?: '';
         $detalleMaterial = "Material: " . number_format($request->largo_m, 2) . "m × " . number_format($request->ancho_mm, 0) . "mm (Área: " . number_format($area, 2) . " m²)";
         $observaciones = $notaBase ? $notaBase . " | " . $detalleMaterial : $detalleMaterial;
@@ -154,14 +153,22 @@ class MovimientoController extends Controller
         $areaOriginal = $largoOriginal * $anchoOriginal;
         $areaRestante = $areaOriginal - $areaRetirar;
 
-        $nuevoAncho = $areaRestante / $largoOriginal;
-        if ($nuevoAncho < 0) $nuevoAncho = 0;
-
-        if ($nuevoAncho >= $anchoOriginal && $areaRestante > 0) {
-            $nuevoAncho = $anchoOriginal;
-            $nuevoLargo = $areaRestante / $anchoOriginal;
+        if ($areaRestante <= 0) {
+            // Si el stock queda en 0, pone ambas dimensiones a cero
+            $nuevoLargo = 0;
+            $nuevoAncho = 0;
         } else {
-            $nuevoLargo = $largoOriginal;
+            // Calcula el nuevo ancho (manteniendo el largo original)
+            $nuevoAncho = $areaRestante / $largoOriginal;
+            if ($nuevoAncho < 0) $nuevoAncho = 0;
+
+            // Si el nuevo ancho es mayor o igual al original, significa que se redujo el largo
+            if ($nuevoAncho >= $anchoOriginal) {
+                $nuevoAncho = $anchoOriginal;
+                $nuevoLargo = $areaRestante / $anchoOriginal;
+            } else {
+                $nuevoLargo = $largoOriginal;
+            }
         }
 
         $nuevoLargo = max(0, $nuevoLargo);
@@ -179,10 +186,9 @@ class MovimientoController extends Controller
             'observaciones' => 'Salida directa de inventario - ' . ($request->notes ?? ''),
         ]);
 
-        // Nota salida: Ejemplo: "Retirado: Área: 10.00 m² (100 m × 100 mm) | Rollo original: 100.00m × 200mm"
+        // Nota salida
         $notaBase = $request->notes ?: '';
 
-        // Detalle de lo retirado
         if ($largoRetirar && $anchoRetirar) {
             $detalleRetirado = "Área: " . number_format($areaRetirar, 2) . " m² (" . number_format($largoRetirar, 2) . "m × " . number_format($anchoRetirar, 0) . "mm)";
         } else {
@@ -191,12 +197,9 @@ class MovimientoController extends Controller
 
         $detalleRolloOriginal = "Rollo original: " . number_format($largoOriginal, 2) . "m × " . number_format($anchoOriginal * 1000, 0) . "mm";
         $observaciones = "Retirado: " . $detalleRetirado . " | " . $detalleRolloOriginal;
-        
-        // Si hay nota base, agregarla al inicio
         if ($notaBase) {
             $observaciones = $notaBase . " | " . $observaciones;
         }
-
         $observaciones .= "\n[DIMENSIONES_ORIGINALES: {$dimensionesOriginales}]";
 
         MovimientoInventario::create([
@@ -317,14 +320,23 @@ class MovimientoController extends Controller
 
             // Recalcular nuevas dimensiones
             $areaRestante = $areaOriginal - $areaRetirar;
-            $nuevoAncho = $areaRestante / $largoOriginal;
-            if ($nuevoAncho < 0) $nuevoAncho = 0;
 
-            if ($nuevoAncho >= $anchoOriginal && $areaRestante > 0) {
-                $nuevoAncho = $anchoOriginal;
-                $nuevoLargo = $areaRestante / $anchoOriginal;
+            if ($areaRestante <= 0) {
+                // Si el stock queda en 0, pone ambas dimensiones a cero
+                $nuevoLargo = 0;
+                $nuevoAncho = 0;
             } else {
-                $nuevoLargo = $largoOriginal;
+                // Calcula el nuevo ancho (manteniendo el largo original)
+                $nuevoAncho = $areaRestante / $largoOriginal;
+                if ($nuevoAncho < 0) $nuevoAncho = 0;
+
+                // Si el nuevo ancho es mayor o igual al original, significa que se redujo el largo
+                if ($nuevoAncho >= $anchoOriginal) {
+                    $nuevoAncho = $anchoOriginal;
+                    $nuevoLargo = $areaRestante / $anchoOriginal;
+                } else {
+                    $nuevoLargo = $largoOriginal;
+                }
             }
 
             $nuevoLargo = max(0, $nuevoLargo);

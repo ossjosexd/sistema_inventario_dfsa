@@ -14,15 +14,33 @@ class Articulo extends Model
         'nombre',
         'descripcion',
         'unidad_medida',
+        'precio_unitario',
     ];
 
-    // Relación: un artículo tiene muchos pedidos
-    public function pedidos()
-    {
-        return $this->hasMany(Pedido::class);
-    }
-        public function rollos()
+    // Relación con rollos
+    public function rollos()
     {
         return $this->hasMany(Rollo::class);
+    }
+
+    // Aquí se genera el código automáticamente
+    protected static function booted()
+    {
+        static::creating(function ($articulo) {
+            // Obtiene   el último código con formato ART-XXXX
+            $ultimo = self::where('codigo', 'LIKE', 'ART-%')
+                ->orderBy('id', 'desc')
+                ->first();
+
+            if ($ultimo) {
+                // Extrae el número del último código y sumar 1
+                $numero = intval(substr($ultimo->codigo, 4)) + 1;
+            } else {
+                $numero = 1;
+            }
+
+            // Asigna el código con ceros a la izquierda (4 dígitos)
+            $articulo->codigo = 'ART-' . str_pad($numero, 4, '0', STR_PAD_LEFT);
+        });
     }
 }

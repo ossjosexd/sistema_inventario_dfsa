@@ -243,20 +243,30 @@ class OptimizacionController extends Controller
 
         session()->forget(['resultado', 'rolloSeleccionado', 'pedidoSeleccionado']);
 
-        // 8. Mensaje de éxito 
-        $mensaje = "✅ Corte aplicado exitosamente.\n"
-                 . "Se cortaron {$piezasAUsar} pieza(s) de {$largoPieza}m x {$anchoPieza}m.\n"
-                 . "📐 Área total del rollo original: " . number_format($areaTotalOriginal, 2) . " m²\n"
-                 . "⚙️ Área utilizada: " . number_format($areaUsada, 2) . " m²\n"
-                 . "📊 Retazo generado: " . number_format($retazoArea, 2) . " m² (" . number_format($retazoPorcentaje, 2) . "%)\n";
+        //  8. Mensaje de éxito con detalles 
+        $mensaje = "Corte aplicado exitosamente.\n\n";
+        $mensaje .= "Se cortaron {$piezasAUsar} pieza(s) de " . number_format($largoPieza, 2) . "m × " . number_format($anchoPieza * 1000, 0) . " mm.\n";
+        $mensaje .= "Área total del rollo original: " . number_format($areaTotalOriginal, 2) . " m²\n";
+        $mensaje .= "Área utilizada: " . number_format($areaUsada, 2) . " m²\n";
 
-        if ($retazoCreado) {
-            $mensaje .= "📦 Retazo registrado en inventario: " . number_format($retazoCreado->largo_metros, 2) . " m × " . number_format($retazoCreado->ancho_mm, 0) . " mm (área: " . number_format($retazoCreado->stock_disponible_metros, 2) . " m²)\n";
+        // Solo muestra la información de retazo si realmente se generó
+        if ($retazoArea > 0.001) {
+            $mensaje .= "Retazo generado: " . number_format($retazoArea, 2) . " m² (" . number_format($retazoPorcentaje, 2) . "%)\n";
+            if ($retazoCreado) {
+                $mensaje .= "Retazo registrado en inventario: " . number_format($retazoCreado->largo_metros, 2) . " m × " . number_format($retazoCreado->ancho_mm, 0) . " mm (área: " . number_format($retazoCreado->stock_disponible_metros, 2) . " m²)\n";
+            } else {
+                $mensaje .= "Retazo no registrado en inventario (dimensiones muy pequeñas para reutilizar).\n";
+            }
         } else {
-            $mensaje .= "📦 Retazo no registrado en inventario (dimensiones muy pequeñas para reutilizar).\n";
+            $mensaje .= "No se generó retazo (material completamente aprovechado).\n";
         }
 
-        $mensaje .= "📌 Nuevo rollo original: " . number_format($rollo->largo_metros, 2) . " m × " . number_format($rollo->ancho_mm, 0) . " mm (área: " . number_format($rollo->stock_disponible_metros, 2) . " m²)\n";
+        // Mensaje del rollo original
+        if ($rollo->largo_metros <= 0 || $rollo->ancho_mm <= 0) {
+            $mensaje .= "Rollo original: Completamente utilizado (stock agotado).\n";
+        } else {
+            $mensaje .= "Rollo original restante: " . number_format($rollo->largo_metros, 2) . " m × " . number_format($rollo->ancho_mm, 0) . " mm (área: " . number_format($rollo->stock_disponible_metros, 2) . " m²)\n";
+        }
 
         return redirect()->route('optimizar.index')
             ->with('success', $mensaje);
