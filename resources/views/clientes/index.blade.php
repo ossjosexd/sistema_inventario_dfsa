@@ -38,7 +38,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @forelse($clientes as $cliente)
+                    @foreach($clientes as $cliente)
                     <tr>
                         <td><strong>{{ $cliente->codigo }}</strong></td>
                         <td>{{ $cliente->nombre }}</td>
